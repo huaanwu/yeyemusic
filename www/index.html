@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>爷爷音乐盒</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #f5f5f5; color: #333; font-size: 20px; line-height: 1.6; }
+  .container { max-width: 540px; margin: 0 auto; padding: 20px; min-height: 100vh; }
+  .header { text-align: center; padding: 30px 0; }
+  .header h1 { font-size: 36px; color: #e74c3c; margin-bottom: 8px; }
+  .header p { color: #999; font-size: 16px; }
+  .search-box { background: #fff; border-radius: 16px; padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+  .search-box input { width: 100%; padding: 18px; font-size: 22px; border: 2px solid #ddd; border-radius: 12px; outline: none; margin-bottom: 16px; }
+  .search-box input:focus { border-color: #e74c3c; }
+  .btn { width: 100%; padding: 18px; font-size: 22px; border: none; border-radius: 12px; cursor: pointer; transition: all 0.2s; font-weight: 500; }
+  .btn-primary { background: #e74c3c; color: #fff; }
+  .btn-primary:active { background: #c0392b; transform: scale(0.98); }
+  .btn-download { background: #27ae60; color: #fff; padding: 12px 20px; font-size: 18px; width: auto; }
+  .btn-download:active { background: #1e8449; }
+  .status { text-align: center; padding: 16px; font-size: 18px; min-height: 56px; display: flex; align-items: center; justify-content: center; }
+  .progress-bar { width: 100%; height: 12px; background: #eee; border-radius: 6px; overflow: hidden; margin: 10px 0; display: none; }
+  .progress-bar.active { display: block; }
+  .progress-fill { height: 100%; background: #e74c3c; width: 0%; transition: width 0.3s; }
+  .song-list { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+  .song-item { display: flex; align-items: center; padding: 18px 20px; border-bottom: 1px solid #f0f0f0; gap: 12px; }
+  .song-item:last-child { border-bottom: none; }
+  .song-info { flex: 1; min-width: 0; }
+  .song-title { font-size: 20px; font-weight: 500; color: #333; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .song-meta { font-size: 14px; color: #999; margin-top: 4px; }
+  .empty-state { text-align: center; padding: 60px 20px; color: #999; background: #fff; border-radius: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+  .empty-state .icon { font-size: 64px; margin-bottom: 16px; }
+  .footer { text-align: center; padding: 24px; color: #bbb; font-size: 13px; }
+  .result-count { padding: 12px 20px; font-size: 16px; color: #666; background: #fff; border-bottom: 1px solid #f0f0f0; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>🎵 爷爷音乐盒</h1>
+    <p>输入歌名，搜索下载</p>
+  </div>
+  
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="输入歌名，如：东方红" />
+    <button class="btn btn-primary" onclick="doSearch()">🔍 搜索歌曲</button>
+  </div>
+  
+  <div class="progress-bar" id="progressBar">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+  
+  <div class="status" id="status">就绪</div>
+  
+  <div class="song-list" id="songList" style="display:none;">
+    <div class="result-count" id="resultCount"></div>
+    <div id="songItems"></div>
+  </div>
+  
+  <div class="empty-state" id="emptyState">
+    <div class="icon">🎶</div>
+    <p>输入歌名开始搜索</p>
+  </div>
+  
+  <div class="footer">
+    下载保存到：手机存储/爷爷音乐盒
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
